@@ -1,32 +1,17 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-
-<!-- Корневой элемент: описывает весь набор тестов (test suite) -->
-<!-- parallel="tests" — Chrome и Firefox запускаются ОДНОВРЕМЕННО в разных потоках -->
-<!-- thread-count="2" — максимум 2 параллельных потока (по одному на браузер) -->
 <suite name="GitHub Test Suite" parallel="tests" thread-count="2">
-
-    <!-- Глобальные параметры — доступны во всех тестах через @Parameters -->
-    <!-- ТРЕБОВАНИЕ 2: 'selenium' и 'java' заданы ЗДЕСЬ, а не захардкожены в Java-коде -->
     <parameter name="searchQuery" value="selenium"/>
     <parameter name="language" value="java"/>
-
-    <!-- Первый тест — запускает все методы GitHubTest в браузере Chrome -->
     <test name="Chrome Test">
-        <!-- Локальный параметр: переопределяет/добавляет параметр только для этого теста -->
         <parameter name="browser" value="chrome"/>
         <classes>
-            <!-- Указывает какой Java-класс содержит тестовые методы -->
             <class name="tests.GitHubTest"/>
         </classes>
     </test>
-
-    <!-- Второй тест — те же методы GitHubTest, но в Firefox -->
-    <!-- Запускается параллельно с Chrome Test -->
     <test name="Firefox Test">
         <parameter name="browser" value="firefox"/>
         <classes>
             <class name="tests.GitHubTest"/>
         </classes>
     </test>
-
 </suite>
